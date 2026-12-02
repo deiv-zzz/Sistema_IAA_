@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Sistema de Gestión de Faltas</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1f2937;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 40px 32px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        h1 { font-size: 28px; color: #111827; margin-bottom: 12px; }
+        p { color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+        .actions { display: flex; flex-direction: column; gap: 12px; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover { background: #e5e7eb; }
+        .footer-link {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .footer-link a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .footer-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <span class="badge">Portal Institucional</span>
+        <h1>Control y Registro de Faltas</h1>
+        <p>Bienvenido a la plataforma de gestión académica y administrativa. Inicia sesión con tu cuenta o crea un nuevo perfil para consultar, registrar y editar reportes de asistencia.</p>
+        
+        <div class="actions">
+            <a href="iniciar_sesion.html" class="btn btn-primary">Iniciar Sesión</a>
+            <a href="registrarse.html" class="btn btn-secondary">Crear Cuenta / Registrarse</a>
+        </div>
+
+        <div class="footer-link">
+            Acceso directo al módulo: <a href="reportes/historial_de_faltas.html">Historial de Faltas &rarr;</a>
+        </div>
+    </div>
+</body>
+</html>
