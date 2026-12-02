@@ -1,47 +1,68 @@
 from django import forms
-from .models import Profesor, Materia, Alumno, ReporteAlumno
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
-class ProfesorForm(forms.ModelForm):
+from .models import Reporte
+
+
+class RegistroForm(UserCreationForm):
+    email = forms.EmailField(
+        required=True,
+        label="Correo electronico",
+        widget=forms.EmailInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "correo@example.com",
+            }
+        ),
+    )
+
     class Meta:
-        model = Profesor
-        fields = ['nombre', 'reporte', 'materia', 'correo']
+        model = User
+        fields = ("username", "email", "password1", "password2")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].widget.attrs.update(
+            {"class": "form-control", "placeholder": "Nombre de usuario"}
+        )
+        self.fields["password1"].widget.attrs["class"] = "form-control"
+        self.fields["password2"].widget.attrs["class"] = "form-control"
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("Ya existe una cuenta con este correo.")
+        return email
+
+    def save(self, commit=True):
+        usuario = super().save(commit=False)
+        usuario.email = self.cleaned_data["email"]
+        if commit:
+            usuario.save()
+        return usuario
+
+
+class ReporteForm(forms.ModelForm):
+    class Meta:
+        model = Reporte
+        fields = ("titulo", "descripcion", "estado")
         widgets = {
-            'reporte': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
-            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'materia': forms.TextInput(attrs={'class': 'form-control'}),
-            'correo': forms.EmailInput(attrs={'class': 'form-control'}),
+            "titulo": forms.TextInput(
+                attrs={"class": "form-control", "placeholder": "Titulo del reporte"}
+            ),
+            "descripcion": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
+            "estado": forms.Select(attrs={"class": "form-select"}),
         }
 
-class MateriaForm(forms.ModelForm):
-    class Meta:
-        model = Materia
-        fields = ['nombre', 'profesor']
-        widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'profesor': forms.Select(attrs={'class': 'form-select'}),
-        }
+    def clean_titulo(self):
+        titulo = self.cleaned_data["titulo"].strip()
+        if not titulo:
+            raise forms.ValidationError("El titulo no puede estar vacio.")
+        return titulo
 
-class AlumnoForm(forms.ModelForm):
-    class Meta:
-        model = Alumno
-        fields = ['nombre', 'apellido', 'semestre', 'correo', 'telefono', 'materias']
-        widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'apellido': forms.TextInput(attrs={'class': 'form-control'}),
-            'semestre': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
-            'correo': forms.EmailInput(attrs={'class': 'form-control'}),
-            'telefono': forms.TextInput(attrs={'class': 'form-control'}),
-            'materias': forms.SelectMultiple(attrs={'class': 'form-select'}),
-        }
-
-class ReporteAlumnoForm(forms.ModelForm):
-    class Meta:
-        model = ReporteAlumno
-        fields = ['alumno', 'profesor', 'tipo_reporte', 'fecha', 'observaciones']
-        widgets = {
-            'alumno': forms.Select(attrs={'class': 'form-select'}),
-            'profesor': forms.Select(attrs={'class': 'form-select'}),
-            'tipo_reporte': forms.TextInput(attrs={'class': 'form-control'}),
-            'fecha': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
-            'observaciones': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
-        }
+    def clean_descripcion(self):
+        descripcion = self.cleaned_data["descripcion"].strip()
+        if not descripcion:
+            raise forms.ValidationError("La descripcion no puede estar vacia.")
+        return descripcion

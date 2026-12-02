@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Eliminar reporte{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width:600px"><div class="card-body p-4">
+<h1 class="h3">Eliminar reporte</h1><p>¿Seguro que deseas eliminar <strong>{{ reporte.titulo }}</strong>?</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Sí, eliminar</button> <a class="btn btn-outline-secondary" href="{% url 'historial' %}">Cancelar</a></form>
+</div></div>
+{% endblock %}
