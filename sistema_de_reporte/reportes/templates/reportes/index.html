@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Inicio | Sistema de reportes{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="display-5 fw-bold">Sistema de reportes</h1>
+  <p class="col-md-8 fs-5 text-secondary">Reportes actitudinales y académicos, control de asistencia y seguimiento de alumnos en un solo lugar.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary btn-lg" href="{% url 'panel' %}">Ir a mi panel</a>
+  {% else %}
+    <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Iniciar sesión</a>
+  {% endif %}
+</div>
+{% endblock %}

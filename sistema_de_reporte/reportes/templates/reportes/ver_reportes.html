@@ -1,0 +1,16 @@
+{% extends "reportes/base_alumno.html" %}
+{% block title %}Reportes{% endblock %}
+{% block encabezado %}Reportes{% endblock %}
+{% block cuerpo %}
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead class="table-light"><tr><th>Reporte</th><th>Tipo</th><th>Maestro</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
+<tbody>
+{% for r in reportes %}
+<tr><td><strong>{{ r.titulo }}</strong><div class="small text-secondary">{{ r.descripcion|truncatechars:90 }}</div></td>
+<td>{{ r.get_tipo_display }}</td><td>{{ r.usuario.get_full_name|default:r.usuario.username }}</td>
+<td><span class="badge text-bg-secondary">{{ r.get_estado_display }}</span></td><td>{{ r.creado|date:"d/m/Y" }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'detalle_reporte' r.pk %}">Ver / comentar</a></td></tr>
+{% empty %}<tr><td colspan="6" class="text-center py-4 text-secondary">No hay reportes.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

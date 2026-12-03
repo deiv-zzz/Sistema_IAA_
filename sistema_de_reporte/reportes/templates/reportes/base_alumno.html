@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h2 mb-1">{% block encabezado %}{% endblock %}</h1>
+    {% if alumno %}<p class="text-secondary mb-0">{% if es_tutor %}Alumno: {% else %}{% endif %}<strong>{{ alumno.get_full_name|default:alumno.username }}</strong>{% if alumno.perfil.grupo %} · Grupo {{ alumno.perfil.grupo.nombre }}{% endif %}</p>{% endif %}
+  </div>
+  {% if es_tutor and tutorados|length > 1 %}
+  <form method="get" class="d-flex gap-2 align-items-center">
+    <label class="form-label mb-0 small" for="sel-alumno">Alumno</label>
+    <select id="sel-alumno" name="alumno" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for t in tutorados %}<option value="{{ t.pk }}" {% if t.pk == alumno.pk %}selected{% endif %}>{{ t.get_full_name|default:t.username }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn btn-sm btn-primary">Ver</button></noscript>
+  </form>
+  {% endif %}
+</div>
+{% if alumno %}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if seccion == 'inicio' %}active{% endif %}" href="{% url 'panel_alumno' %}{{ alumno_qs }}">Resumen</a></li>
+  <li class="nav-item"><a class="nav-link {% if seccion == 'reportes' %}active{% endif %}" href="{% url 'ver_reportes' %}{{ alumno_qs }}">Reportes</a></li>
+  <li class="nav-item"><a class="nav-link {% if seccion == 'faltas' %}active{% endif %}" href="{% url 'ver_faltas' %}{{ alumno_qs }}">Faltas</a></li>
+</ul>
+{% block cuerpo %}{% endblock %}
+{% else %}
+<div class="alert alert-info">{% if es_tutor %}Todavía no tienes alumnos asignados. Pide al administrador que te los asigne.{% else %}No hay información disponible.{% endif %}</div>
+{% endif %}
+{% endblock %}

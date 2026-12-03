@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Administración{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h2 mb-0">Panel del administrador</h1>
+  <a class="btn btn-primary" href="{% url 'crear_cuenta' %}">+ Nueva cuenta</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><div class="text-secondary small">Alumnos</div><div class="display-6">{{ conteo.alumno }}</div><a href="{% url 'cuentas' %}?rol=alumno">Ver</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><div class="text-secondary small">Maestros</div><div class="display-6">{{ conteo.maestro }}</div><a href="{% url 'cuentas' %}?rol=maestro">Ver</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><div class="text-secondary small">Tutores</div><div class="display-6">{{ conteo.tutor }}</div><a href="{% url 'cuentas' %}?rol=tutor">Ver</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card shadow-sm"><div class="card-body"><div class="text-secondary small">Administradores</div><div class="display-6">{{ conteo.administrador }}</div><a href="{% url 'cuentas' %}?rol=administrador">Ver</a></div></div></div>
+</div>
+<div class="card shadow-sm"><div class="card-body d-flex justify-content-between align-items-center">
+  <div><strong>Grupos</strong><div class="text-secondary small">{{ total_grupos }} grupo{{ total_grupos|pluralize }} registrado{{ total_grupos|pluralize }}</div></div>
+  <div><a class="btn btn-outline-primary" href="{% url 'grupos' %}">Ver grupos</a> <a class="btn btn-primary" href="{% url 'crear_grupo' %}">+ Nuevo grupo</a></div>
+</div></div>
+{% endblock %}

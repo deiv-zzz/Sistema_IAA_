@@ -1,0 +1,19 @@
+{% extends "reportes/base_alumno.html" %}
+{% block title %}{% if es_tutor %}Panel del tutor{% else %}Panel del alumno{% endif %}{% endblock %}
+{% block encabezado %}{% if es_tutor %}Panel del tutor{% else %}Mi panel{% endif %}{% endblock %}
+{% block cuerpo %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-secondary small">Reportes</div><div class="display-6">{{ total_reportes }}</div><a href="{% url 'ver_reportes' %}{{ alumno_qs }}">Ver reportes</a></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-secondary small">Sin resolver</div><div class="display-6">{{ pendientes }}</div></div></div></div>
+  <div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body"><div class="text-secondary small">Faltas</div><div class="display-6">{{ total_faltas }}</div><a href="{% url 'ver_faltas' %}{{ alumno_qs }}">Ver faltas</a></div></div></div>
+</div>
+<div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Últimos reportes</div>
+<ul class="list-group list-group-flush">
+{% for r in ultimos %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <div><a class="fw-semibold text-decoration-none" href="{% url 'detalle_reporte' r.pk %}">{{ r.titulo }}</a><div class="small text-secondary">{{ r.get_tipo_display }} · {{ r.creado|date:"d/m/Y" }}</div></div>
+    <span class="badge text-bg-secondary">{{ r.get_estado_display }}</span>
+  </li>
+{% empty %}<li class="list-group-item text-secondary">Sin reportes.</li>{% endfor %}
+</ul></div>
+{% endblock %}

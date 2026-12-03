@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Lista · {{ grupo.nombre }}{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'lista_grupos' %}" class="text-decoration-none">&larr; Grupos</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div><h1 class="h2 mb-1">Lista · {{ grupo.nombre }}</h1>
+  <p class="text-secondary mb-0">{{ fecha|date:"l d/m/Y" }}{% if ya_guardada %} · <span class="badge text-bg-info">Ya guardada (puedes corregirla)</span>{% endif %}</p></div>
+  <form method="get" class="d-flex gap-2 align-items-end">
+    <div><label class="form-label small mb-0" for="f-fecha">Fecha</label><input id="f-fecha" class="form-control form-control-sm" type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" max="{{ hoy|date:'Y-m-d' }}"></div>
+    <button class="btn btn-sm btn-outline-secondary">Cambiar</button>
+  </form>
+</div>
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+  <div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr><th>Alumno</th><th class="text-center" style="width:8rem">Presente</th></tr></thead>
+    <tbody>
+    {% for fila in filas %}
+      <tr><td><label class="w-100" for="p-{{ fila.alumno.pk }}">{{ fila.alumno.get_full_name|default:fila.alumno.username }}</label></td>
+      <td class="text-center"><div class="form-check form-switch d-inline-block"><input class="form-check-input" type="checkbox" role="switch" id="p-{{ fila.alumno.pk }}" name="presentes" value="{{ fila.alumno.pk }}" {% if fila.presente %}checked{% endif %}></div></td></tr>
+    {% empty %}<tr><td colspan="2" class="text-center py-4 text-secondary">Este grupo no tiene alumnos.</td></tr>{% endfor %}
+    </tbody>
+  </table></div></div>
+  {% if filas %}<p class="text-secondary small mt-2">Desmarca a quien faltó.</p><button class="btn btn-primary">Guardar lista</button>{% endif %}
+</form>
+{% endblock %}

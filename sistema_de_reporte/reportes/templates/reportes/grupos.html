@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Grupos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2 mb-0">Grupos</h1><a class="btn btn-primary" href="{% url 'crear_grupo' %}">+ Nuevo grupo</a>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table align-middle mb-0">
+<thead class="table-light"><tr><th>Grupo</th><th>Maestros</th></tr></thead>
+<tbody>
+{% for g in grupos %}<tr><td><strong>{{ g.nombre }}</strong></td><td>{% for m in g.maestros.all %}{{ m.get_full_name|default:m.username }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-secondary">Sin maestros</span>{% endfor %}</td></tr>
+{% empty %}<tr><td colspan="2" class="text-center py-4 text-secondary">No hay grupos. Crea uno antes de dar de alta alumnos.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
